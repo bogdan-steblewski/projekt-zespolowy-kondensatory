@@ -1,0 +1,31 @@
+# System mikrokontrolerowy do pomiaru wybranych parametrów kondensatorów
+
+## Zarys funkcjonalności
+
+W funkcjonalności projektu zawierać się będzie układ mikrokontrolerowy,
+którego zadaniem będzie zmierzenie wybranych parametrów wybranego przez 
+użytkownika kondensatora. Układ będzie w stanie poprawnie zmierzyć parametry 
+kondensatora niezależnie od jego polaryzacji. 
+
+Do wartości mierzonych należeć będą: pojemność, rezystancja, indukcyjność,
+czas trwania pomiaru
+
+Na bazie zmierzonych wartości można również określić różnicę między pojemnością 
+nominalną a rzeczywistą, szacując w ten sposób degradację i dokładność
+wykonania kondensatora (tj. czy mieści się w podanej przez producenta
+tolerancji).
+
+Częścią projektu będzie również aplikacja mobilna agregująca oraz 
+przedstawiająca wyniki pomiarów. Układ będzie parowany z aplikacją mobilną tak, 
+aby możliwa była komunikacja i pobieranie wyników.
+
+## Elementy układu
+
+`TODO`
+
+## Sposób działania
+
+Pomiar będzie rozpoczynany po naciśnięciu przez użytkownika przycisku 'START'.
+Po pewnym określonym czasie wyniki pomiarów będą przesyłane do aplikacji
+mobilnej. Będą możliwe dwa tryby pracy: pomiar jednostkowy oraz pomiar ciągły,
+wybór sterowany będzie za pomocą przełącznika.
