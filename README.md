@@ -21,7 +21,13 @@ aby możliwa była komunikacja i pobieranie wyników.
 
 ## Elementy układu
 
-`TODO`
+```mermaid
+graph TB
+    ps((Źródło zasilania<br>USB)) --> sq
+    sq[Mikrokontroler klasy ESP32] --> ci(((Kondensator)))
+    sq --> app[Aplikacja moblina]
+
+```
 
 ## Sposób działania
 
@@ -29,4 +35,3 @@ Pomiar będzie rozpoczynany po naciśnięciu przez użytkownika przycisku 'START
 Po pewnym określonym czasie wyniki pomiarów będą przesyłane do aplikacji
 mobilnej. Będą możliwe dwa tryby pracy: pomiar jednostkowy oraz pomiar ciągły,
 wybór sterowany będzie za pomocą przełącznika.
-
