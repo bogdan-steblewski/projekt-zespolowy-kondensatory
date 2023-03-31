@@ -1,0 +1,2 @@
+# Pomiar ESR kondensatorów
+
