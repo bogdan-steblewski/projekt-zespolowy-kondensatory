@@ -35,3 +35,9 @@ Pomiar będzie rozpoczynany po naciśnięciu przez użytkownika przycisku 'START
 Po pewnym określonym czasie wyniki pomiarów będą przesyłane do aplikacji
 mobilnej. Będą możliwe dwa tryby pracy: pomiar jednostkowy oraz pomiar ciągły,
 wybór sterowany będzie za pomocą przełącznika.
+
+## Mierzone parametry
+
+System umożliwia pomiar wybranych parametrów kondensatora:
+* pojemność C
+* zastępcza rezystancja szeregowa ESR (ang. equivalent series resistance)
