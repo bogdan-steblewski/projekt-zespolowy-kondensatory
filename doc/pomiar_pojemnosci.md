@@ -1,4 +1,14 @@
-# Pomiar pojemności kondensatorów
+# Pomiar pojemności kondensatorów elektrolitycznych
+
+## Metody pomiarów
+
+### Wyznaczanie pojemności metodą pomiaru czasu osiągnięcia zadanego napięcia
+
+### Wyznaczanie pojemności metodą pomiaru czasu rozładowania
+
+#### Algorytm (schematy obwodów, blokowe)
+
+
 
 todo
 
@@ -17,3 +27,4 @@ typ kondensatora
 * zewnętrzna antena IPEX (nie na PCB), co umożliwi odizolowanie układu od fal radiowych.
 
 
+ładowanie kondensatora, stała $\tau$
