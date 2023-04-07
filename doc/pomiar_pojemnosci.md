@@ -4,9 +4,43 @@
 
 ### Wyznaczanie pojemności metodą pomiaru czasu osiągnięcia zadanego napięcia
 
+Napięcie na kondensatorze podczas ładowania zmienia się zgodnie z zależnością:
+
+$$
+\begin{equation}
+V_C=V_S(1-e^{(\frac{-t}{RC})})
+\end{equation}
+$$
+
+Ze wzoru $(1)$ wyznaczamy $C$:
+
+$$
+\begin{equation}
+C=\frac{-t}{R \cdot ln(1-\frac{V_C}{V_S})}
+\end{equation}
+$$
+
+Dla $V_C \approx 0.632 \cdot V_S$ otrzymamy stałą czasową 
+
+$$
+\begin{equation}
+t = RC
+\end{equation}
+$$
+
+Wartość $V_C$, dla którego będziemy mierzyć pojemność wybieramy arbitralnie. Może to być np połowa wartości $V_S$. System ładuje kondensator od zera poprzez rezystor $R$ napięciem $V_S$ i mierzy czas, po którym napięcie na kondensatorze wyniesie założone $V_C$. Jedyną niewiadomą jest pojemność kondensatora, którą łatwo obliczamy ze wzoru $(2)$.
+
+Schmat układu przedstawiony jest na rysunku poniżej:
+
+![image](miernik_pojemnosci_schemat.png "Schemat miernika pojemnosci")
+
+Przykładowe czasy ładowania kondensatorów do napięcia $V_C \approx 0.632 \cdot V_S$ przedstawia tabela:
+
+![image](stale_czasowe.png "Stałe czasowe")
+
 ### Wyznaczanie pojemności metodą pomiaru czasu rozładowania
 
-#### Algorytm (schematy obwodów, blokowe)
+Metoda pomiaru czasu rozładowania kondesatora jest analogiczna do omówionej wcześniej, jednak napięcia mierzy się podczas rozładowywania, zamiast ładowania kondensatora.
 
 
 
@@ -28,3 +62,4 @@ typ kondensatora
 
 
 ładowanie kondensatora, stała $\tau$
+Na potrzeby projektu zostanie wykorzystana metoda pomiaru podczas ładowania kondensatora.
