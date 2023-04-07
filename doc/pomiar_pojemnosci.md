@@ -1,8 +1,6 @@
-# Pomiar pojemności kondensatorów elektrolitycznych
+# Pomiar pojemności kondensatorów elektrolitycznych - Metody pomiarów
 
-## Metody pomiarów
-
-### Wyznaczanie pojemności metodą pomiaru czasu osiągnięcia zadanego napięcia
+## Wyznaczanie pojemności metodą pomiaru czasu osiągnięcia zadanego napięcia
 
 Napięcie na kondensatorze podczas ładowania zmienia się zgodnie z zależnością:
 
@@ -24,7 +22,7 @@ Dla $V_C \approx 0.632 \cdot V_S$ otrzymamy stałą czasową
 
 $$
 \begin{equation}
-t = RC
+\tau = RC
 \end{equation}
 $$
 
@@ -38,28 +36,12 @@ Przykładowe czasy ładowania kondensatorów do napięcia $V_C \approx 0.632 \cd
 
 ![image](stale_czasowe.png "Stałe czasowe")
 
-### Wyznaczanie pojemności metodą pomiaru czasu rozładowania
+## Wyznaczanie pojemności metodą pomiaru czasu rozładowania
 
 Metoda pomiaru czasu rozładowania kondesatora jest analogiczna do omówionej wcześniej, jednak napięcia mierzy się podczas rozładowywania, zamiast ładowania kondensatora.
 
-
-
-todo
-
-zakres, dokładność, metoda, algorytm pomiarów / schemat blokowy / kroki pomiaru
-
-tolerancja zastosowanych elementów w układzie pomiarowym
-
-Wbudowany w mikrokontroler przetwornik ADC (2*12bit), próbkowanie 
-
-typ kondensatora
-
-
+Na potrzeby projektu zostanie wykorzystana metoda pomiaru podczas ładowania kondensatora.
 
 # Rozwiązania od strony elektronicznej, które mają wpłynąć na dokładność pomiaru
 * filtry na zasilaniu (chociaż mogą być zbędne, bo na płytce rozwojowej już są zastosowane). Ogólnie USB chyba może trochę siać impulsami
 * zewnętrzna antena IPEX (nie na PCB), co umożliwi odizolowanie układu od fal radiowych.
-
-
-ładowanie kondensatora, stała $\tau$
-Na potrzeby projektu zostanie wykorzystana metoda pomiaru podczas ładowania kondensatora.
