@@ -1,2 +1,21 @@
-# Pomiar ESR kondensatorów
+# Pomiar ESR kondensatorów elektrolitycznych
 
+ESR (zastępcza rezystancja szeregowa) to wynikająca z niedoskonałości rzeczywistych kondensatorów cecha, którą można zobrazować zgodnie z rysunkiem 1.
+
+![image](rezystor_esr.png)
+
+*Rys. 1. Szeregowa rezystancja szeregowa na schemacie zastępczym kondensatora.*
+
+Wielkość ESR może zwiększać się wraz ze starzeniem się kondensatora, a ta wpływa negatywnie na parametry pracy, także pojemność. Na rezystancji ESR wydziela się ciepło.
+
+Na rysunku 2. pokazyny jest przebieg ładowania i rozładowywania kondensatora idealnego. Na rysunku 3. można zaobserwować ESR jako schodek w początkowych fazach ładowania i rozładowywania.
+
+![image](ladowanie_idealny.png)
+
+*Rys. 2. Ładowanie kondensator idealnego.*
+
+![image](ladowanie_esr.png)
+
+*Rys. 3. Ładowanie kondensator rzeczywistego.*
+
+Pomiar ESR wykonuje się poprzez krótkie impulsy ładujące małym prądem, które pozwalają zmierzyć wartość wspomnianego schodka.
