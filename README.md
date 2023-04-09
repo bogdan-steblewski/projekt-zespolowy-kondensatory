@@ -41,3 +41,7 @@ wybór sterowany będzie za pomocą przełącznika.
 System umożliwia pomiar wybranych parametrów kondensatora:
 * pojemność C - [opis metody](doc/pomiar_pojemnosci.md)
 * zastępcza rezystancja szeregowa ESR (ang. equivalent series resistance) - [opis metody](doc/pomiar_ESR.md)
+
+## Układ pomiarowy
+
+Układ pomiarowy zostanie oparty o płytkę ESP32-WROOM-32UE zasilaną napięciem 3.3V. Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny.
