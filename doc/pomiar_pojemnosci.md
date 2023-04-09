@@ -32,9 +32,15 @@ Schmat układu przedstawiony jest na rysunku poniżej:
 
 ![image](miernik_pojemnosci_schemat.png "Schemat miernika pojemnosci")
 
-Przykładowe czasy ładowania kondensatorów do napięcia $V_C \approx 0.632 \cdot V_S$ przedstawia tabela:
+Przykładowe czasy ładowania kondensatorów do napięcia $V_C \approx 0.632 \cdot V_S$ przedstawia tabela 1. oraz wykres 1.
 
 ![image](stale_czasowe.png "Stałe czasowe")
+
+*Tabela 1. Stałe czasowe $\tau=RC$ dla różnych wielkości pojemności $C$ i rezystancji $R$.*
+
+![image](czas_ladowania_pojemnosci.png)
+
+*Wykres 1. Czas ładowania pojemności $C$ przez rezystancję $R$.*
 
 ## Wyznaczanie pojemności metodą pomiaru czasu rozładowania
 
