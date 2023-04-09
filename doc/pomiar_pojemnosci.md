@@ -1,4 +1,4 @@
-# Pomiar pojemności kondensatorów elektrolitycznych - Metody pomiarów
+# Wyznaczanie pojemności kondensatorów elektrolitycznych - Metody pomiarów
 
 ## Wyznaczanie pojemności metodą pomiaru czasu osiągnięcia zadanego napięcia
 

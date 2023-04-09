@@ -39,5 +39,5 @@ wybór sterowany będzie za pomocą przełącznika.
 ## Mierzone parametry
 
 System umożliwia pomiar wybranych parametrów kondensatora:
-* pojemność C
-* zastępcza rezystancja szeregowa ESR (ang. equivalent series resistance)
+* pojemność C - [opis metody](doc/pomiar_pojemnosci.md)
+* zastępcza rezystancja szeregowa ESR (ang. equivalent series resistance) - [opis metody](doc/pomiar_ESR.md)
