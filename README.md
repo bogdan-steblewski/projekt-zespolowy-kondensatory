@@ -4,11 +4,7 @@
 
 W funkcjonalności projektu zawierać się będzie układ mikrokontrolerowy,
 którego zadaniem będzie zmierzenie wybranych parametrów wybranego przez 
-użytkownika kondensatora. Układ będzie w stanie poprawnie zmierzyć parametry 
-kondensatora niezależnie od jego polaryzacji. 
-
-Do wartości mierzonych należeć będą: pojemność, rezystancja, indukcyjność,
-czas trwania pomiaru
+użytkownika kondensatora. 
 
 Na bazie zmierzonych wartości można również określić różnicę między pojemnością 
 nominalną a rzeczywistą, szacując w ten sposób degradację i dokładność
