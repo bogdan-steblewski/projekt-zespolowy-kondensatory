@@ -11,8 +11,6 @@ CHANNEL_100K    = 100000
 
 vc_vs_ratio     = 0.5 # charge to source voltage ratio
 
-# note: TICKS_MAX = 1073741823; print(time.ticks_add(0, -1))
-
 # PINS
 reference_pin = Pin(15)
 measurement_pin = Pin(25)
