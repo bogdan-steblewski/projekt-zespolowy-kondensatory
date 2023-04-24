@@ -40,4 +40,6 @@ System umożliwia pomiar wybranych parametrów kondensatora:
 
 ## Układ pomiarowy
 
-Układ pomiarowy zostanie oparty o płytkę ESP32-WROOM-32UE zasilaną napięciem 3.3V. Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny.
+Układ pomiarowy zostanie oparty o płytkę *ESP32-WROOM-32UE* zasilaną napięciem 3.3V. Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny. Poniżej zdjęcie prototypowego układu umożliwiającego pomiar pojemności. Kod źródłowy wykorzystany do pomiaru znajduje się w pliku *src/boot.py*.
+
+![image](doc/board_medium.png)
