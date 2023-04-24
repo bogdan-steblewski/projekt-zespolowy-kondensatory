@@ -67,7 +67,7 @@ async def measure():
     while True:
         current_voltage = get_current_voltage()
         reference_voltage = get_reference_voltage()
-        if current_voltage > reference_voltage / 2:
+        if current_voltage > reference_voltage:
             return time.ticks_ms()
         await uasyncio.sleep_ms(1)
 
