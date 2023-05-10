@@ -1,5 +1,5 @@
+import uasyncio
+import main
 
-CHANNEL_1K      = 1000
-CHANNEL_10K     = 10000
-CHANNEL_100K    = 100000
-
+while True:
+    uasyncio.run(main.main())
