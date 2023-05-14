@@ -1,14 +1,12 @@
-import uasyncio
 import time
 
-import utils
 
-async def measure(measurement_adc, reference_adc):
-    print("Measuring")
-    while True:
-        current_voltage = utils.get_voltage(measurement_adc)
-        reference_voltage = utils.get_voltage(reference_adc)
-        if current_voltage >= reference_voltage:
-            stop = time.ticks_us()
-            return stop, current_voltage, reference_voltage
-        await uasyncio.sleep_ms(1)
+def capacitance(start, measurement_adc, reference_adc, timeout_us=None):
+    if timeout_us is None:
+        timeout_us = 1000000  # 1 second
+    while time.ticks_diff(time.ticks_us(), start) < timeout_us:
+        measured_voltage = measurement_adc.read_uv()
+        reference_voltage = reference_adc.read_uv()
+        if measured_voltage >= reference_voltage:
+            return time.ticks_us()
+    return None
