@@ -14,11 +14,6 @@ CHANNEL_1K = 1004
 vc_vs_ratio = 0.5  # charge to source voltage ratio
 
 # PINS
-"""
-discharge_pin is set to OPEN_DRAIN mode. Open-drain output works in the following way: 
-- if the output value is set to 0 the pin is active at a low level; 
-- if the output value is 1 the pin is in a high-impedance state. 
-"""
 reference_pin = Pin(15)
 measurement_pin = Pin(25)
 discharge_pin = Pin(26, Pin.OUT, value=0)
