@@ -10,3 +10,8 @@ def capacitance(start, measurement_adc, reference_adc, timeout_us=None):
         if measured_voltage >= reference_voltage:
             return time.ticks_us()
     return None
+
+
+def esr(adc, no_of_measurements=250):
+    measurements = [(adc.read_uv(), time.ticks_us()) for _ in range(no_of_measurements)]
+    return measurements

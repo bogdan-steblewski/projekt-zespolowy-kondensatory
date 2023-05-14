@@ -5,7 +5,7 @@ from machine import ADC
 from machine import freq
 
 import utils
-import capacitance
+import measure
 
 freq(160000000)
 
@@ -53,10 +53,12 @@ def main():
     channels = [CHANNEL_1K]
 
     for channel in channels:
+        # measure capacitance
+        print("Measuring capacitance")
         discharge()
         set_charge(channel)
         start = time.ticks_us()
-        stop = capacitance.capacitance(start, measurement_adc, reference_adc)
+        stop = measure.capacitance(start, measurement_adc, reference_adc)
         discharge()
         if stop is not None:
             delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
@@ -64,11 +66,19 @@ def main():
             print(f'Measured capacitance is {C * 1e6:.2f} uF.')
         else:
             print("Failed to measure capacitance")
-        break
+
+        # measure ESR
+        print("Measuring ESR")
+        discharge()
+        set_charge(channel)
+        measurements = measure.esr(measurement_adc)
+        discharge()
+        for i, item in enumerate(measurements):
+            print(f"Measurement {i}: {item}")
+        print(time.ticks_diff(measurements[-1][1], measurements[0][1]) / 1000 / 1000)  # save in seconds
 
     discharge()
     if C:
         print(f'Measured capacitance is {C * 1e6:.2f} uF.')
     else:
         print("Failed to measure capacitance")
-
