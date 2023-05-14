@@ -6,7 +6,7 @@ from machine import freq
 
 import measure
 
-freq(160000000)
+freq(240000000)
 
 CHANNEL_1K = 1004
 
