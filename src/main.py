@@ -18,11 +18,17 @@ reference_pin = Pin(15)
 measurement_pin = Pin(25)
 discharge_pin = Pin(26, Pin.OUT, value=0)
 charge_pin_1k = Pin(27, Pin.IN)
-start_pin = Pin(21, Pin.IN, Pin.PULL_UP)
+start_capacitance_pin = Pin(21, Pin.IN, Pin.PULL_UP)
+start_esr_pin = Pin(22, Pin.IN, Pin.PULL_UP)
 
 # ADC
 reference_adc = ADC(reference_pin, atten=ADC.ATTN_11DB)
 measurement_adc = ADC(measurement_pin, atten=ADC.ATTN_11DB)
+
+# Actions
+WAIT = 0
+CAPACITANCE = 1
+ESR = 2
 
 
 def discharge():
@@ -42,13 +48,18 @@ def set_charge(channel):
 
 def main():
     print("Ready to start")
-    while True:
-        utils.wait_pin_change(start_pin)
-        break
-    channels = [CHANNEL_1K]
+    action = WAIT
+    while action == WAIT:
+        if start_capacitance_pin.value() == 0:
+            action = CAPACITANCE
+        elif start_esr_pin.value() == 0:
+            action = ESR
+        time.sleep_ms(100)
 
-    for channel in channels:
-        # measure capacitance
+    channel = CHANNEL_1K
+
+    # measure capacitance
+    if action == CAPACITANCE:
         print("Measuring capacitance")
         discharge()
         set_charge(channel)
@@ -56,13 +67,14 @@ def main():
         stop = measure.capacitance(start, measurement_adc, reference_adc)
         discharge()
         if stop is not None:
-            delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
+            delta = time.ticks_diff(stop, start) / 1000 / 1000 # save in seconds
             C = -(delta / (channel * math.log(1 - vc_vs_ratio)))
-            print(f'Measured capacitance is {C * 1e6:.2f} uF.')
+            print(f'Measured capacitance is {C*1e6:.2f} uF.')
         else:
             print("Failed to measure capacitance")
 
-        # measure ESR
+    # measure ESR
+    if action == ESR:
         print("Measuring ESR")
         discharge()
         set_charge(channel)
@@ -70,10 +82,8 @@ def main():
         discharge()
         for i, item in enumerate(measurements):
             print(f"Measurement {i}: {item}")
-        print(time.ticks_diff(measurements[-1][1], measurements[0][1]) / 1000 / 1000)  # save in seconds
+        print(time.ticks_diff(measurements[-1][1], measurements[0][1]) / 1000 / 1000) # save in seconds
 
-    discharge()
-    if C:
-        print(f'Measured capacitance is {C * 1e6:.2f} uF.')
-    else:
-        print("Failed to measure capacitance")
+
+if __name__ == '__main__':
+    main()
