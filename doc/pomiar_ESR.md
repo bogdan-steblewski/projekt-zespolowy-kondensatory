@@ -2,7 +2,7 @@
 
 ESR (zastępcza rezystancja szeregowa) to wynikająca z niedoskonałości rzeczywistych kondensatorów cecha, którą można zobrazować zgodnie z rysunkiem 1.
 
-![image](rezystor_esr.png)
+![image](images/rezystor_esr.png)
 
 *Rys. 1. Szeregowa rezystancja szeregowa na schemacie zastępczym kondensatora.*
 
@@ -10,11 +10,11 @@ Wielkość ESR może zwiększać się wraz ze starzeniem się kondensatora, a ta
 
 Na rysunku 2. pokazyny jest przebieg ładowania i rozładowywania kondensatora idealnego. Na rysunku 3. można zaobserwować ESR jako schodek w początkowych fazach ładowania i rozładowywania.
 
-![image](ladowanie_idealny.png)
+![image](images/ladowanie_idealny.png)
 
 *Rys. 2. Ładowanie kondensator idealnego.*
 
-![image](ladowanie_esr.png)
+![image](images/ladowanie_esr.png)
 
 *Rys. 3. Ładowanie kondensator rzeczywistego.*
 
