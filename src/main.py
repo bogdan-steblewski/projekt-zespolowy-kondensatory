@@ -108,7 +108,7 @@ def main():
     channel = CHANNEL_1K
     if action == CAPACITANCE:
         print("Measuring capacitance")
-        timeout_us = 10000000  # 1 second
+        timeout_us = 1000000  # 1 second
         stop = None
         discharge()
         set_charge(channel)
