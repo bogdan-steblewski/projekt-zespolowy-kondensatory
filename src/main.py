@@ -126,19 +126,19 @@ def main():
             delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
             C = -(delta / (channel * math.log(1 - vc_vs_ratio)))
             print(f'Measured capacitance is {C * 1e6:.2f} uF.')
-            ble.send(f'Measured capacitance is {C * 1e6:.2f} uF.')
         else:
+            C = -1
             print("Failed to measure capacitance")
-            ble.send("Failed to measure capacitance")
+        ble.send(C)
 
     # measure ESR
     if action == ESR:
+        print("Measuring ESR")
         V = 3.32 # measured with voltmeter
         Z = 25 # impedance verified empirically
         esr_datapoints = 10000
         freq = 200000
         duty = 512
-        print("Measuring ESR")
         discharge()
         esr_pwm = PWM(esr_pwm_pin, freq=freq, duty=duty)
         start_esr = time.ticks_us()
@@ -158,6 +158,7 @@ def main():
 
         print(f'Diff: {v_diff} V')
         print(f'ESR: {esr_value} \u03A9')
+        ble.send(esr_value)
 
 
 if __name__ == '__main__':
