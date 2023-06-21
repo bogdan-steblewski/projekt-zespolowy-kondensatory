@@ -92,12 +92,10 @@ def main():
     while action == WAIT:
         if ble_comm.message == "MEASURE CAP":
             ble_comm.message = ""
-            print('MIERZE POJ')
             ble.send('MIERZE POJ')
             action = CAPACITANCE
         elif ble_comm.message == "MEASURE ESR":
             ble_comm.message = ""
-            print('MIERZE ESR')
             ble.send('MIERZE ESR')
             action = ESR
         elif start_capacitance_pin.value() == 0:
