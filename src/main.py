@@ -1,7 +1,6 @@
 import time
 import math
 
-import measure
 import ble_comm
 
 from machine import Pin
