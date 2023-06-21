@@ -18,4 +18,6 @@ Na rysunku 2. pokazyny jest przebieg ładowania i rozładowywania kondensatora i
 
 *Rys. 3. Ładowanie kondensator rzeczywistego.*
 
-Pomiar ESR wykonuje się poprzez krótkie impulsy ładujące małym prądem, które pozwalają zmierzyć wartość wspomnianego schodka.
+Pomiar ESR wykonywany jest przy podaniu na kondenstar napięcia  o częstotliwości około 200-300 kHz.
+W takich warunkach, kondensator powinien być przeźroczysty, a napięcie na kondensatorze powinno
+być zbliżone do średniej podanego napięcia. Ewentualna rezystancja zmierzona w takich warunkach to właśnie ESR.
