@@ -1,5 +1,9 @@
 import time
 import math
+
+import measure
+import ble_comm
+
 from machine import Pin
 from machine import ADC
 from machine import freq
@@ -12,6 +16,11 @@ FAILED_TO_DUMP_DATA_TRY_LOWERING_CHUNK_SIZE = 849032
 CHANNEL_1K = 1004
 
 vc_vs_ratio = 0.5  # charge to source voltage ratio
+
+ble_comm.message = ""
+led = Pin(2, Pin.OUT)
+but = Pin(0, Pin.IN)
+ble = ble_comm.ESP32_BLE("ESP32")
 
 # PINS
 reference_pin = Pin(15)
@@ -80,8 +89,19 @@ def calculate_quantile(data, q):
 def main():
     print("Ready to start")
     action = WAIT
+
     while action == WAIT:
-        if start_capacitance_pin.value() == 0:
+        if ble_comm.message == "MEASURE CAP":
+            ble_comm.message = ""
+            print('MIERZE POJ')
+            ble.send('MIERZE POJ')
+            action = CAPACITANCE
+        elif ble_comm.message == "MEASURE ESR":
+            ble_comm.message = ""
+            print('MIERZE ESR')
+            ble.send('MIERZE ESR')
+            action = ESR
+        elif start_capacitance_pin.value() == 0:
             action = CAPACITANCE
         elif start_esr_pin.value() == 0:
             action = ESR
@@ -107,8 +127,10 @@ def main():
             delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
             C = -(delta / (channel * math.log(1 - vc_vs_ratio)))
             print(f'Measured capacitance is {C * 1e6:.2f} uF.')
+            ble.send(f'Measured capacitance is {C * 1e6:.2f} uF.')
         else:
             print("Failed to measure capacitance")
+            ble.send("Failed to measure capacitance")
 
     # measure ESR
     if action == ESR:
