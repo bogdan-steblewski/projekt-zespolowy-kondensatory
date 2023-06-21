@@ -3,7 +3,7 @@
 ## Zarys funkcjonalności
 
 W funkcjonalności projektu zawierać się będzie układ mikrokontrolerowy,
-którego zadaniem będzie zmierzenie wybranych parametrów wybranego przez 
+którego zadaniem będzie zmierzenie podstawowych parametrów wybranego przez 
 użytkownika kondensatora. 
 
 Na bazie zmierzonych wartości można również określić różnicę między pojemnością 
@@ -27,10 +27,9 @@ graph TB
 
 ## Sposób działania
 
-Pomiar będzie rozpoczynany po naciśnięciu przez użytkownika przycisku 'START'.
-Po pewnym określonym czasie wyniki pomiarów będą przesyłane do aplikacji
-mobilnej. Będą możliwe dwa tryby pracy: pomiar jednostkowy oraz pomiar ciągły,
-wybór sterowany będzie za pomocą przełącznika.
+Wykonywanie pomiarów jest sterowane za pomocą aplikacji mobilnej. Komunikacja pomiędzy aplikacją i płytką odbywa się
+za pomocą Bluetooth. Wybrany pomiar rozpocznie się po naciśnięciu przez użytkownika odpowiedniego przycisku.
+Po pewnym czasie wyniki pomiarów zostaną wyświetlone na ekranie telefonu.
 
 ## Mierzone parametry
 
@@ -40,6 +39,13 @@ System umożliwia pomiar wybranych parametrów kondensatora:
 
 ## Układ pomiarowy
 
-Układ pomiarowy zostanie oparty o płytkę *ESP32-WROOM-32UE* zasilaną napięciem 3.3V. Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny. Poniżej zdjęcie prototypowego układu umożliwiającego pomiar pojemności. Kod źródłowy wykorzystany do pomiaru znajduje się w pliku *src/boot.py*.
+Układ pomiarowy zostanie oparty o płytkę *ESP32-WROOM-32UE* zasilaną napięciem 3.3V. 
+Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny. 
+Poniżej zdjęcie prototypowego układu umożliwiającego pomiar pojemności. 
+Kod źródłowy wykorzystany do pomiaru znajduje się w katalogu *src/*.
 
 ![image](doc/images/board_medium.png)
+
+Poniżej przedstawione jest rozmieszczenie pinów na zastosowanej płytce.
+
+![image](doc/images/pinout_esp32.png)
