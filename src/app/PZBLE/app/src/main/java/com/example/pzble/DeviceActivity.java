@@ -105,7 +105,6 @@ public class DeviceActivity extends AppCompatActivity {
             public void onReceive(Context context, Intent intent) {
                 final String action = intent.getAction();
                 if (BluetoothLeService.ACTION_DATA_AVAILABLE.equals(action)) {
-                    // get the data from intent extras
                     String data = intent.getStringExtra("data");
                 }
                 else if (BluetoothLeService.ACTION_GATT_DISCONNECTED.equals(action)) {
