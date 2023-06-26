@@ -1,1 +1,33 @@
-.idea/
+### Java ###
+*.class
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+### Gradle ###
+src/PZBLE/.gradle
+src/PZBLE/.idea
+src/PZBLE/app/build/
+
+# Ignore Gradle GUI config
+src/PZBLE/gradle-app.setting
+
+# Avoid ignoring Gradle wrapper jar file (.jar files are usually ignored)
+!gradle-wrapper.jar
+
+# Cache of project
+src/PZBLE/.gradletasknamecache
+
+# vim swap files
+*.swp
