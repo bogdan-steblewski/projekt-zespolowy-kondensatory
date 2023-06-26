@@ -16,9 +16,9 @@
 hs_err_pid*
 
 ### Gradle ###
-src/PZBLE/.gradle
-src/PZBLE/.idea
-src/PZBLE/app/build/
+src/app/PZBLE/.gradle
+src/app/PZBLE/.idea
+src/app/PZBLE/app/build/
 
 # Ignore Gradle GUI config
 src/PZBLE/gradle-app.setting
