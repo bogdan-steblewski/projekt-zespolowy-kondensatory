@@ -30,6 +30,8 @@ Wartość $V_C$, dla którego będziemy mierzyć pojemność wybieramy arbitraln
 
 Schmat układu przedstawiony jest na rysunku poniżej:
 
+[Edit]: W ostatecznej wersji układu do ładowania użyty jest jedynie rezystor $R2$, a rezystor $R4$ ma wartość $330 \Omega$.
+
 ![image](images/miernik_pojemnosci_schemat.png "Schemat miernika pojemnosci")
 
 Przykładowe czasy ładowania kondensatorów do napięcia $V_C \approx 0.632 \cdot V_S$ przedstawia tabela 1. oraz wykres 1.
