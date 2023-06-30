@@ -3,6 +3,10 @@ from machine import Timer
 from time import sleep_ms
 import ubluetooth
 
+_IRQ_CENTRAL_CONNECT = 1
+_IRQ_CENTRAL_DISCONNECT = 2
+_IRQ_GATTS_WRITE = 3
+
 class ESP32_BLE():
     def __init__(self, name):
         # Create internal objects for the onboard LED
@@ -29,33 +33,29 @@ class ESP32_BLE():
     def ble_irq(self, event, data):
         global message
         
-        if event == 1: #_IRQ_CENTRAL_CONNECT:
-                       # A central has connected to this peripheral
+        if event == _IRQ_CENTRAL_CONNECT:
             self.connected()
 
-        elif event == 2: #_IRQ_CENTRAL_DISCONNECT:
-                         # A central has disconnected from this peripheral.
+        elif event == _IRQ_CENTRAL_DISCONNECT:
             self.advertiser()
             self.disconnected()
         
-        elif event == 3: #_IRQ_GATTS_WRITE:
-                         # A client has written to this characteristic or descriptor.          
+        elif event == _IRQ_GATTS_WRITE:
             buffer = self.ble.gatts_read(self.rx)
             message = buffer.decode('UTF-8').strip()
             print(message)
             
     def register(self):        
-        # Nordic UART Service (NUS)
-        NUS_UUID = '6E400001-B5A3-F393-E0A9-E50E24DCCA9E'
+        SERVICE_UUID = '6E400001-B5A3-F393-E0A9-E50E24DCCA9E'
         RX_UUID = '6E400002-B5A3-F393-E0A9-E50E24DCCA9E'
         TX_UUID = '6E400003-B5A3-F393-E0A9-E50E24DCCA9E'
             
-        BLE_NUS = ubluetooth.UUID(NUS_UUID)
+        BLE_NUS = ubluetooth.UUID(SERVICE_UUID)
         BLE_RX = (ubluetooth.UUID(RX_UUID), ubluetooth.FLAG_WRITE)
         BLE_TX = (ubluetooth.UUID(TX_UUID), ubluetooth.FLAG_NOTIFY)
             
-        BLE_UART = (BLE_NUS, (BLE_TX, BLE_RX,))
-        SERVICES = (BLE_UART, )
+        BLE_SERVICE = (BLE_NUS, (BLE_TX, BLE_RX,))
+        SERVICES = (BLE_SERVICE, )
         ((self.tx, self.rx,), ) = self.ble.gatts_register_services(SERVICES)
 
     def send(self, data):
@@ -84,4 +84,3 @@ def buttons_irq(pin):
     ble.send('LED state will be toggled.')
     print('LED state will be toggled.')   
     but.irq(trigger=Pin.IRQ_FALLING, handler=buttons_irq)
-
