@@ -83,5 +83,5 @@ def buttons_irq(pin):
     led.value(not led.value())
     ble.send('LED state will be toggled.')
     print('LED state will be toggled.')   
-but.irq(trigger=Pin.IRQ_FALLING, handler=buttons_irq)
+    but.irq(trigger=Pin.IRQ_FALLING, handler=buttons_irq)
 
