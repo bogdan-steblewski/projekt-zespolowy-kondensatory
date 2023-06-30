@@ -59,13 +59,13 @@ class ESP32_BLE():
         ((self.tx, self.rx,), ) = self.ble.gatts_register_services(SERVICES)
 
     def send(self, data):
-        self.ble.gatts_notify(0, self.tx, data + '\n')
+        self.ble.gatts_notify(0, self.tx, str(data) + '\n')
         
     def advertiser(self):
         name = self.name.encode('utf-8')
         adv_data = bytearray(b'\x02\x01\x02') + bytearray((len(name) + 1, 0x09)) + name
         self.ble.gap_advertise(100, adv_data)
-        print(adv_data)
+        # print(adv_data)
         print("\r\n")
                 # adv_data
                 # raw: 0x02010209094553503332424C45
