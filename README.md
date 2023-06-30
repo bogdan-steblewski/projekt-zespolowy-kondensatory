@@ -2,18 +2,18 @@
 
 ## Zarys funkcjonalności
 
-W funkcjonalności projektu zawierać się będzie układ mikrokontrolerowy,
-którego zadaniem będzie zmierzenie podstawowych parametrów wybranego przez 
-użytkownika kondensatora. 
+W funkcjonalności projektu zawiera się układ mikrokontrolerowy,
+którego zadaniem jest mierzenie wybranych parametrów kondensatora wybranego przez 
+użytkownika. 
 
 Na bazie zmierzonych wartości można również określić różnicę między pojemnością 
 nominalną a rzeczywistą, szacując w ten sposób degradację i dokładność
 wykonania kondensatora (tj. czy mieści się w podanej przez producenta
 tolerancji).
 
-Częścią projektu będzie również aplikacja mobilna agregująca oraz 
-przedstawiająca wyniki pomiarów. Układ będzie parowany z aplikacją mobilną tak, 
-aby możliwa była komunikacja i pobieranie wyników.
+Częścią projektu jest również aplikacja mobilna agregująca oraz 
+przedstawiająca wyniki pomiarów. Układ paruje się z aplikacją mobilną tak, 
+aby możliwe było wysyłanie żadania użytkowinika i pobieranie wyników po komunikacji.
 
 ## Elementy układu
 
@@ -39,7 +39,7 @@ System umożliwia pomiar wybranych parametrów kondensatora:
 
 ## Układ pomiarowy
 
-Układ pomiarowy zostanie oparty o płytkę *ESP32-WROOM-32UE* zasilaną napięciem 3.3V. 
+Układ pomiarowy jest oparty o płytkę *ESP32-WROOM-32UE* zasilaną napięciem 3.3V. 
 Płytka posiada moduł Bluetooth oraz Wi-Fi i umożliwia podłączenie zewnętrznej anteny. 
 Poniżej zdjęcie prototypowego układu umożliwiającego pomiar pojemności. 
 Kod źródłowy wykorzystany do pomiaru znajduje się w katalogu *src/*.
