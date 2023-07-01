@@ -137,26 +137,23 @@ public class MainActivity extends AppCompatActivity {
             return new DeviceViewHolder(view);
         }
 
+        @SuppressLint("MissingPermission")
         @Override
         public void onBindViewHolder(@NonNull DeviceViewHolder holder, int position) {
             BluetoothDevice device = bluetoothDevices.get(position);
 
-            // Suppressing here since the user must agree to permissions during the onCreate
-            // step of this activity anyway
-            @SuppressLint("MissingPermission") String deviceName = device.getName();
+            String deviceName = device.getName();
             String deviceAddress = device.getAddress();
-            if (deviceName == null) {
-                deviceName = "unnamed";
+            if (deviceName != null) {
+                holder.deviceName.setText(deviceName);
+                holder.deviceAddress.setText(deviceAddress);
             }
-            holder.deviceName.setText(deviceName);
-            holder.deviceAddress.setText(deviceAddress);
 
-            String finalDeviceName = deviceName;
             holder.connectButton.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     Intent intent = new Intent(MainActivity.this, DeviceActivity.class);
-                    intent.putExtra("deviceName", finalDeviceName);
+                    intent.putExtra("deviceName", deviceName);
                     intent.putExtra("deviceAddress", deviceAddress);
                     startActivity(intent);
                 }
@@ -168,9 +165,11 @@ public class MainActivity extends AppCompatActivity {
             return bluetoothDevices.size();
         }
 
-        @SuppressLint("NotifyDataSetChanged")
+        @SuppressLint({"NotifyDataSetChanged", "MissingPermission"})
         void addDevice(BluetoothDevice device) {
             if (!bluetoothDevices.contains(device)) {
+                if (device.getName() == null) return;
+
                 bluetoothDevices.add(device);
                 notifyDataSetChanged();
             }

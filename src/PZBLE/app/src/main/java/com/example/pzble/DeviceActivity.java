@@ -1,34 +1,28 @@
 package com.example.pzble;
 
-import androidx.annotation.Nullable;
+import static com.example.pzble.Common.MEASURE_CAPACITANCE;
+import static com.example.pzble.Common.MEASURE_ESR;
+import static com.example.pzble.Common.WRITE_UUID;
+import static com.example.pzble.Common.SERVICE_UUID;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
-import android.app.Service;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
-import android.bluetooth.BluetoothGatt;
-import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
-import android.bluetooth.BluetoothManager;
-import android.bluetooth.BluetoothProfile;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
-import android.content.res.ColorStateList;
-import android.graphics.Typeface;
-import android.os.Binder;
 import android.os.Bundle;
 import android.os.IBinder;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import java.util.List;
+import java.text.DecimalFormat;
 
 public class DeviceActivity extends AppCompatActivity {
     private String TAG = "DeviceActivity";
@@ -67,6 +61,24 @@ public class DeviceActivity extends AppCompatActivity {
         }
     };
 
+    private boolean clickHandler(String data) {
+        if (connected) {
+            // Get the service and characteristic to write to
+            BluetoothGattService writeService = btLeService.getSupportedGattService(SERVICE_UUID);
+            if (writeService != null) {
+                BluetoothGattCharacteristic writeCharacteristic = writeService.getCharacteristic(WRITE_UUID);
+                if (writeCharacteristic != null) {
+                    // Convert data to byte array and set it
+                    writeCharacteristic.setValue(data.getBytes());
+
+                    // Write to the characteristic
+                    return btLeService.writeCharacteristic(writeCharacteristic);
+                }
+            }
+        }
+        return false;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -78,9 +90,9 @@ public class DeviceActivity extends AppCompatActivity {
         TextView tvDeviceName = findViewById(R.id.device_name);
         TextView tvDeviceId = findViewById(R.id.device_address);
 
-        Button btnPomiarPojemnosc = findViewById(R.id.btn_measure_capacitance);
-        Button btnPomiarEsr = findViewById(R.id.btn_measure_esr);
-        TextView tvPojemnosc = findViewById(R.id.tv_capacitance);
+        Button btnMeasureCapacitance = findViewById(R.id.btn_measure_capacitance);
+        Button btnMeasureEsr = findViewById(R.id.btn_measure_esr);
+        TextView tvCapacitance = findViewById(R.id.tv_capacitance);
         TextView tvEsr = findViewById(R.id.tv_esr);
 
         Intent intent = getIntent();
@@ -105,14 +117,38 @@ public class DeviceActivity extends AppCompatActivity {
             public void onReceive(Context context, Intent intent) {
                 final String action = intent.getAction();
                 if (BluetoothLeService.ACTION_DATA_AVAILABLE.equals(action)) {
-                    String data = intent.getStringExtra("data");
+                    String data = intent.getStringExtra("com.example.bluetooth.le.EXTRA_DATA");
+                    String[] values = data.split(":");
+                    TextView tv = null;
+
+                    if (values[0].equals("CAP")) {
+                        runOnUiThread(new Runnable() {
+                            String text = new DecimalFormat("#.####")
+                                    .format((Float.parseFloat(values[1])*1000000)) + " uF";
+                            @Override
+                            public void run() {
+                                tvCapacitance.setText(text);
+                            }
+                        });
+                    }
+                    else if (values[0].equals("ESR")) {
+                        runOnUiThread(new Runnable() {
+                            String text = new DecimalFormat("#.######")
+                                    .format((Float.parseFloat(values[1]))) + " Ω";
+                            @Override
+                            public void run() {
+                                tvEsr.setText(text);
+                            }
+                        });
+                    }
+
                 }
                 else if (BluetoothLeService.ACTION_GATT_DISCONNECTED.equals(action)) {
                     connected = false;
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            tvStatus.setTextColor(0xFFFF0000);
+                            tvStatus.setTextColor(0xFFFF0000); // red
                             tvStatus.setText("Disconnected");
                         }
                     });
@@ -122,7 +158,7 @@ public class DeviceActivity extends AppCompatActivity {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            tvStatus.setTextColor(0xFF00FF00);
+                            tvStatus.setTextColor(0xFF00FF00); // green
                             tvStatus.setText("Connected");
                         }
                     });
@@ -132,7 +168,7 @@ public class DeviceActivity extends AppCompatActivity {
                     runOnUiThread(new Runnable() {
                         @Override
                         public void run() {
-                            tvStatus.setTextColor(0xFF00FF00);
+                            tvStatus.setTextColor(0xFF00FF00); // green
                             tvStatus.setText("GATT");
                         }
                     });
@@ -140,23 +176,18 @@ public class DeviceActivity extends AppCompatActivity {
             }
         };
 
-        btnPomiarPojemnosc.setOnClickListener(new View.OnClickListener() {
+        btnMeasureCapacitance.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("MissingPermission")
             @Override
             public void onClick(View view) {
-                if (connected) {
-
-                }
-                // Start capacitance measurement
+                clickHandler(MEASURE_CAPACITANCE);
             }
         });
 
-        btnPomiarEsr.setOnClickListener(new View.OnClickListener() {
+        btnMeasureEsr.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (connected) {
-
-                }
-                // Start ESR measurement
+                clickHandler(MEASURE_ESR);
             }
         });
     }
@@ -181,5 +212,4 @@ public class DeviceActivity extends AppCompatActivity {
         super.onPause();
         unregisterReceiver(mGattUpdateReceiver);
     }
-
 }

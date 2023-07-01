@@ -42,7 +42,6 @@
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
         android:text="@string/label_btn_connect"
-        android:textColorLink="#FFFFFF"
-        android:backgroundTint="@color/material_on_background_emphasis_medium"/>
+        android:textColorLink="#FFFFFF" />
 
 </RelativeLayout>

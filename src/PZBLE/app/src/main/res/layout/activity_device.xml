@@ -120,13 +120,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:text="@string/measure_esr" />
+            android:text="@string/label_measure_esr" />
 
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/linear_layout_measurement"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/linear_layout_buttons"
         android:layout_marginTop="23dp"
@@ -134,31 +134,49 @@
 
         <LinearLayout
             android:id="@+id/linear_layout_capacitance"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tv_capacitance"
+                android:id="@+id/label_capacitance"
                 android:layout_width="180dp"
                 android:layout_height="wrap_content"
                 android:gravity="end"
                 android:text="@string/label_capacitance"
+                android:textStyle="bold"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/tv_capacitance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
                 android:textSize="26sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/linear_layout_esr"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tv_esr"
+                android:id="@+id/label_esr"
                 android:layout_width="180dp"
                 android:layout_height="wrap_content"
                 android:gravity="end"
+                android:textStyle="bold"
                 android:text="@string/label_esr"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/tv_esr"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
                 android:textSize="26sp" />
         </LinearLayout>
 

@@ -1,10 +1,10 @@
 <resources>
     <string name="app_name">PZBLE</string>
-    <string name="label_device_name">Measure\n ESR:</string>
+    <string name="label_device_name">Device name:</string>
     <string name="label_device_id">Device ID:</string>
     <string name="label_measure_capacitance">Measure\n capacitance</string>
     <string name="label_device_status">Status: </string>
-    <string name="measure_esr">Pomiar\n ESR</string>
+    <string name="label_measure_esr">Measure\n ESR</string>
     <string name="label_capacitance">Capacitance:</string>
     <string name="label_esr">ESR:</string>
     <string name="label_list_device_name">Device Name</string>

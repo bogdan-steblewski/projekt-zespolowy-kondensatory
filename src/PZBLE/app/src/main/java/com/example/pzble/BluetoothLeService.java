@@ -1,11 +1,16 @@
 package com.example.pzble;
 
+import static com.example.pzble.Common.READ_UUID;
+import static com.example.pzble.Common.SERVICE_UUID;
+
 import android.annotation.SuppressLint;
 import android.app.Service;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothGatt;
 import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothGattCharacteristic;
+import android.bluetooth.BluetoothGattDescriptor;
 import android.bluetooth.BluetoothGattService;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
@@ -18,6 +23,7 @@ import android.util.Log;
 import androidx.annotation.Nullable;
 
 import java.util.List;
+import java.util.UUID;
 
 public class BluetoothLeService extends Service {
     public static final String TAG = "BluetoothLeService";
@@ -91,12 +97,36 @@ public class BluetoothLeService extends Service {
             }
         }
 
+        @SuppressLint("MissingPermission")
         @Override
         public void onServicesDiscovered(BluetoothGatt gatt, int status) {
             if (status == BluetoothGatt.GATT_SUCCESS) {
+                BluetoothGattService service = gatt.getService(SERVICE_UUID);
+                if (service != null) {
+                    BluetoothGattCharacteristic characteristic = service.getCharacteristic(READ_UUID);
+                    if (characteristic != null) {
+                        gatt.setCharacteristicNotification(characteristic, true);
+                        BluetoothGattDescriptor descriptor = characteristic.getDescriptor(
+                                UUID.fromString("00002902-0000-1000-8000-00805f9b34fb"));
+                        descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                        gatt.writeDescriptor(descriptor);
+                    }
+                }
                 broadcastUpdate(ACTION_GATT_SERVICES_DISCOVERED);
             } else {
                 Log.w(TAG, "onServicesDiscovered received: " + status);
+            }
+        }
+
+        @Override
+        public void onCharacteristicChanged(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic) {
+            if (READ_UUID.equals(characteristic.getUuid())) {
+                final Intent intent = new Intent(ACTION_DATA_AVAILABLE);
+                byte[] data = characteristic.getValue();
+                if (data != null && data.length > 0) {
+                    intent.putExtra(EXTRA_DATA, new String(data) + "\n");
+                    sendBroadcast(intent);
+                }
             }
         }
     };
@@ -172,9 +202,24 @@ public class BluetoothLeService extends Service {
         btGatt = null;
     }
 
+    public BluetoothGattService getSupportedGattService(UUID serviceUUID) {
+        if (btGatt == null) return null;
+
+        return btGatt.getService(serviceUUID);
+    }
+
     public List<BluetoothGattService> getSupportedGattServices() {
         if (btGatt == null) return null;
 
         return btGatt.getServices();
+    }
+
+    @SuppressLint("MissingPermission")
+    public boolean writeCharacteristic(BluetoothGattCharacteristic characteristic) {
+        if (btAdapter == null || btGatt == null) {
+            Log.w(TAG, "BluetoothAdapter not initialized");
+            return false;
+        }
+        return btGatt.writeCharacteristic(characteristic);
     }
 }
