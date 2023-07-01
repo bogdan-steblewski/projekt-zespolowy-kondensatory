@@ -32,6 +32,7 @@ class ESP32_BLE():
 
     def ble_irq(self, event, data):
         global message
+        global samples
         
         if event == _IRQ_CENTRAL_CONNECT:
             self.connected()
@@ -40,8 +41,10 @@ class ESP32_BLE():
             self.disconnected()
         elif event == _IRQ_GATTS_WRITE:
             buffer = self.ble.gatts_read(self.rx)
-            message = buffer.decode('UTF-8').strip()
-            print("Received message: " + message)
+            temp = buffer.decode('UTF-8').strip()
+            samples = int(temp[2:])
+            message = temp[0]
+            print("Received message: " + message + "," + samples)
             
     def register(self):        
         SERVICE_UUID = '6E400001-B5A3-F393-E0A9-E50E24DCCA9E'

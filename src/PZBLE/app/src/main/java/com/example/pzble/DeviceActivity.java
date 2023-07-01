@@ -26,6 +26,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import java.text.DecimalFormat;
+import java.util.Arrays;
 
 public class DeviceActivity extends AppCompatActivity {
     private AlertDialog progressDialog;
@@ -39,6 +40,8 @@ public class DeviceActivity extends AppCompatActivity {
     private boolean connected;
 
     private BroadcastReceiver mGattUpdateReceiver;
+
+    private StringBuilder receivedDataBuffer = new StringBuilder();
 
     private void showProgressDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -84,15 +87,13 @@ public class DeviceActivity extends AppCompatActivity {
         if (connected) {
             showProgressDialog();
 
-            // Get the service and characteristic to write to
             BluetoothGattService writeService = btLeService.getSupportedGattService(SERVICE_UUID);
             if (writeService != null) {
                 BluetoothGattCharacteristic writeCharacteristic = writeService.getCharacteristic(WRITE_UUID);
                 if (writeCharacteristic != null) {
-                    // Convert data to byte array and set it
+                    EditText etSamples = findViewById(R.id.edit_text_samples);
+                    data += "," + etSamples.getText().toString();
                     writeCharacteristic.setValue(data.getBytes());
-
-                    // Write to the characteristic
                     return btLeService.writeCharacteristic(writeCharacteristic);
                 }
             }
@@ -143,30 +144,8 @@ public class DeviceActivity extends AppCompatActivity {
                 final String action = intent.getAction();
                 if (BluetoothLeService.ACTION_DATA_AVAILABLE.equals(action)) {
                     String data = intent.getStringExtra("com.example.bluetooth.le.EXTRA_DATA");
-                    String[] values = data.split(":");
-                    TextView tv = null;
-
-                    if (values[0].equals("CAP")) {
-                        runOnUiThread(new Runnable() {
-                            String text = new DecimalFormat("#.####")
-                                    .format((Float.parseFloat(values[1])*1000000)) + " uF";
-                            @Override
-                            public void run() {
-                                tvCapacitance.setText(text);
-                            }
-                        });
-                    }
-                    else if (values[0].equals("ESR")) {
-                        runOnUiThread(new Runnable() {
-                            String text = new DecimalFormat("#.######")
-                                    .format((Float.parseFloat(values[1]))) + " Ω";
-                            @Override
-                            public void run() {
-                                tvEsr.setText(text);
-                            }
-                        });
-                    }
-                    dismissProgressDialog();
+                    receivedDataBuffer.append(data.replace("\n", ""));
+                    processDataIfComplete();
                 }
                 else if (BluetoothLeService.ACTION_GATT_DISCONNECTED.equals(action)) {
                     connected = false;
@@ -202,7 +181,6 @@ public class DeviceActivity extends AppCompatActivity {
         };
 
         btnMeasureCapacitance.setOnClickListener(new View.OnClickListener() {
-            @SuppressLint("MissingPermission")
             @Override
             public void onClick(View view) {
                 clickHandler(MEASURE_CAPACITANCE);
@@ -215,6 +193,67 @@ public class DeviceActivity extends AppCompatActivity {
                 clickHandler(MEASURE_ESR);
             }
         });
+    }
+
+    private boolean isDataComplete(String data) {
+        if (data.contains("$")) {
+            return data.split("\\$")[1].equals("END");
+        }
+        else {
+            return false;
+        }
+    }
+
+    private void processDataIfComplete() {
+        String receivedData = receivedDataBuffer.toString();
+
+        if (isDataComplete(receivedData)) {
+            processData(receivedData);
+            receivedDataBuffer.setLength(0);
+        }
+    }
+
+    private void processData(String data) {
+        String actual_data = data.split("\\$")[0];
+        String[] values = actual_data.split("\\|");
+        String operation = values[0];
+        String[] capValues = Arrays.copyOfRange(values, 1, values.length);
+        Float[] floatCapValues = Arrays.stream(capValues).map(Float::valueOf).toArray(Float[]::new);
+
+        EditText etSamples = findViewById(R.id.edit_text_samples);
+        int samples = Integer.parseInt(etSamples.getText().toString());
+
+        if (operation.equals("CAP")) {
+            float capsum = 0;
+
+            for (Float floatCapValue : floatCapValues) {
+                capsum += floatCapValue;
+            }
+
+            float avgCap = capsum / samples;
+
+            runOnUiThread(new Runnable() {
+                String text = new DecimalFormat("#.####")
+                        .format((avgCap*1000000)) + " uF";
+                @Override
+                public void run() {
+                    TextView tv = findViewById(R.id.tv_capacitance);
+                    tv.setText(text);
+                }
+            });
+        }
+        else if (operation.equals("ESR")) {
+            runOnUiThread(new Runnable() {
+                String text = new DecimalFormat("#.######")
+                        .format((Float.parseFloat(values[1]))) + " Ω";
+                @Override
+                public void run() {
+                    TextView tv = findViewById(R.id.tv_esr);
+                    tv.setText(text);
+                }
+            });
+        }
+        dismissProgressDialog();
     }
 
     @Override

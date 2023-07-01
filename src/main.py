@@ -87,6 +87,8 @@ def calculate_quantile(data, q):
     else:
         return sorted_data[lower] * (1 - fraction) + sorted_data[upper] * fraction
 
+def chunk_data(data, size):
+    return [data[i:i+size] for i in range(0, len(data), size)]
 
 def main():
     print("Ready to start")
@@ -109,31 +111,43 @@ def main():
     channel = CHANNEL_1K
     if action == CAPACITANCE:
         print("Measuring capacitance")
-        timeout_us = 1000000  # 1 second
-        stop = None
-        discharge()
-        set_charge(channel)
-        start = time.ticks_us()
-        while time.ticks_diff(time.ticks_us(), start) < timeout_us:
-            measured_voltage = measurement_adc.read_uv()
-            reference_voltage = reference_adc.read_uv()
-            if measured_voltage >= reference_voltage:
-                stop = time.ticks_us()
-                break
-        discharge()
-        if stop is not None:
-            delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
-            C = -(delta / (channel * math.log(1 - vc_vs_ratio)))
-            print(f'Measured capacitance is {C * 1e6:.2f} uF.')
-        else:
-            C = -1
-            print("Failed to measure capacitance")
 
-        ble.send("CAP:" + str(C))
+        response = "CAP"
+
+        for _ in range(ble_comm.samples):
+            timeout_us = 1000000  # 1 second
+            stop = None
+            discharge()
+            set_charge(channel)
+            start = time.ticks_us()
+            while time.ticks_diff(time.ticks_us(), start) < timeout_us:
+                measured_voltage = measurement_adc.read_uv()
+                reference_voltage = reference_adc.read_uv()
+                if measured_voltage >= reference_voltage:
+                    stop = time.ticks_us()
+                    break
+            discharge()
+            if stop is not None:
+                delta = time.ticks_diff(stop, start) / 1000 / 1000  # save in seconds
+                C = -(delta / (channel * math.log(1 - vc_vs_ratio)))
+                print(f'Measured capacitance is {C * 1e6:.2f} uF.')
+            else:
+                C = -1
+                print("Failed to measure capacitance")
+
+            response += "|" + str(C)
+            time.sleep_ms(200)
+
+        response += "$END"
+        chunks = chunk_data(response, 20)
+
+        for chunk in chunks:
+            ble.send(chunk)
 
     # measure ESR
     if action == ESR:
         print("Measuring ESR")
+
         V = 3.32 # measured with voltmeter
         Z = 25 # impedance verified empirically
         esr_datapoints = 10000
@@ -159,7 +173,13 @@ def main():
         print(f'Diff: {v_diff} V')
         print(f'ESR: {esr_value} \u03A9')
 
-        ble.send("ESR:" + str(esr_value))
+        response = "ESR|" + str(esr_value) + "$END"
+        chunks = chunk_data(response, 20)
+
+        for chunk in chunks:
+            ble.send(chunk)
+
+        # ble.send("ESR:" + str(esr_value) + "$END")
 
 
 if __name__ == '__main__':
