@@ -95,11 +95,9 @@ def main():
     while action == WAIT:
         if ble_comm.message == MEASURE_CAPACITANCE:
             ble_comm.message = ""
-            # ble.send('MIERZE POJ')
             action = CAPACITANCE
         elif ble_comm.message == MEASURE_ESR:
             ble_comm.message = ""
-            # ble.send('MIERZE ESR')
             action = ESR
         elif start_capacitance_pin.value() == 0:
             action = CAPACITANCE
@@ -160,7 +158,7 @@ def main():
 
         print(f'Diff: {v_diff} V')
         print(f'ESR: {esr_value} \u03A9')
-        
+
         ble.send("ESR:" + str(esr_value))
 
 
