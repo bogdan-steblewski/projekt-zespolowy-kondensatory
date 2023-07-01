@@ -136,7 +136,7 @@ def main():
                 print("Failed to measure capacitance")
 
             response += "|" + str(C)
-            time.sleep_ms(200)
+            time.sleep_ms(400)
 
         response += "$END"
         chunks = chunk_data(response, 20)
