@@ -39,6 +39,9 @@ WAIT = 0
 CAPACITANCE = 1
 ESR = 2
 
+# Messages
+MEASURE_CAPACITANCE = '0'
+MEASURE_ESR = '1'
 
 def discharge():
     print("Discharging")
@@ -90,13 +93,13 @@ def main():
     action = WAIT
 
     while action == WAIT:
-        if ble_comm.message == "MEASURE CAP":
+        if ble_comm.message == MEASURE_CAPACITANCE:
             ble_comm.message = ""
-            ble.send('MIERZE POJ')
+            # ble.send('MIERZE POJ')
             action = CAPACITANCE
-        elif ble_comm.message == "MEASURE ESR":
+        elif ble_comm.message == MEASURE_ESR:
             ble_comm.message = ""
-            ble.send('MIERZE ESR')
+            # ble.send('MIERZE ESR')
             action = ESR
         elif start_capacitance_pin.value() == 0:
             action = CAPACITANCE
@@ -127,7 +130,8 @@ def main():
         else:
             C = -1
             print("Failed to measure capacitance")
-        ble.send(C)
+
+        ble.send("CAP:" + str(C))
 
     # measure ESR
     if action == ESR:
@@ -156,7 +160,8 @@ def main():
 
         print(f'Diff: {v_diff} V')
         print(f'ESR: {esr_value} \u03A9')
-        ble.send(esr_value)
+        
+        ble.send("ESR:" + str(esr_value))
 
 
 if __name__ == '__main__':

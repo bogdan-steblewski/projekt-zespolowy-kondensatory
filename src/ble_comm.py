@@ -35,21 +35,19 @@ class ESP32_BLE():
         
         if event == _IRQ_CENTRAL_CONNECT:
             self.connected()
-
         elif event == _IRQ_CENTRAL_DISCONNECT:
             self.advertiser()
             self.disconnected()
-        
         elif event == _IRQ_GATTS_WRITE:
             buffer = self.ble.gatts_read(self.rx)
             message = buffer.decode('UTF-8').strip()
-            print(message)
+            print("Received message: " + message)
             
     def register(self):        
         SERVICE_UUID = '6E400001-B5A3-F393-E0A9-E50E24DCCA9E'
         RX_UUID = '6E400002-B5A3-F393-E0A9-E50E24DCCA9E'
         TX_UUID = '6E400003-B5A3-F393-E0A9-E50E24DCCA9E'
-            
+
         BLE_NUS = ubluetooth.UUID(SERVICE_UUID)
         BLE_RX = (ubluetooth.UUID(RX_UUID), ubluetooth.FLAG_WRITE)
         BLE_TX = (ubluetooth.UUID(TX_UUID), ubluetooth.FLAG_NOTIFY)
