@@ -8,6 +8,7 @@ import static com.example.pzble.Common.SERVICE_UUID;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
 import android.content.BroadcastReceiver;
@@ -18,13 +19,17 @@ import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.text.InputFilter;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import java.text.DecimalFormat;
 
 public class DeviceActivity extends AppCompatActivity {
+    private AlertDialog progressDialog;
+
     private String TAG = "DeviceActivity";
 
     private BluetoothLeService btLeService;
@@ -34,6 +39,20 @@ public class DeviceActivity extends AppCompatActivity {
     private boolean connected;
 
     private BroadcastReceiver mGattUpdateReceiver;
+
+    private void showProgressDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setView(R.layout.progress_dialog);
+        builder.setCancelable(false);
+        progressDialog = builder.create();
+        progressDialog.show();
+    }
+
+    private void dismissProgressDialog() {
+        if (progressDialog != null && progressDialog.isShowing()) {
+            progressDialog.dismiss();
+        }
+    }
 
     private static IntentFilter makeGattUpdateIntentFilter() {
         final IntentFilter intentFilter = new IntentFilter();
@@ -63,6 +82,8 @@ public class DeviceActivity extends AppCompatActivity {
 
     private boolean clickHandler(String data) {
         if (connected) {
+            showProgressDialog();
+
             // Get the service and characteristic to write to
             BluetoothGattService writeService = btLeService.getSupportedGattService(SERVICE_UUID);
             if (writeService != null) {
@@ -94,6 +115,10 @@ public class DeviceActivity extends AppCompatActivity {
         Button btnMeasureEsr = findViewById(R.id.btn_measure_esr);
         TextView tvCapacitance = findViewById(R.id.tv_capacitance);
         TextView tvEsr = findViewById(R.id.tv_esr);
+
+        EditText etSamples = (EditText) findViewById(R.id.edit_text_samples);
+        etSamples.setFilters(new InputFilter[]{ new InputFilterMinMax("1", "20")});
+        etSamples.setText("5");
 
         Intent intent = getIntent();
         if (intent != null && intent.getExtras() != null) {
@@ -141,7 +166,7 @@ public class DeviceActivity extends AppCompatActivity {
                             }
                         });
                     }
-
+                    dismissProgressDialog();
                 }
                 else if (BluetoothLeService.ACTION_GATT_DISCONNECTED.equals(action)) {
                     connected = false;

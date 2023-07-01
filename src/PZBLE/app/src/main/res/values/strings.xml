@@ -11,4 +11,6 @@
     <string name="label_list_device_address">Device Address</string>
     <string name="label_btn_connect">Connect</string>
     <string name="label_name">PZBLE Tester</string>
+    <string name="label_samples">Samples:</string>
+    <string name="hint_samples">max 20</string>
 </resources>
