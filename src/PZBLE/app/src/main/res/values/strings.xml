@@ -13,4 +13,7 @@
     <string name="label_name">PZBLE Tester</string>
     <string name="label_samples">Samples:</string>
     <string name="hint_samples">max 20</string>
+    <string name="label_mean">Mean Value:</string>
+    <string name="label_sd">Standard Deviation:</string>
+    <string name="label_uncertainty">Uncertainty:</string>
 </resources>

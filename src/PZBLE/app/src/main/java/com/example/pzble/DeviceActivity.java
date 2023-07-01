@@ -7,7 +7,6 @@ import static com.example.pzble.Common.SERVICE_UUID;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.bluetooth.BluetoothGattCharacteristic;
 import android.bluetooth.BluetoothGattService;
@@ -224,21 +223,38 @@ public class DeviceActivity extends AppCompatActivity {
         int samples = Integer.parseInt(etSamples.getText().toString());
 
         if (operation.equals("CAP")) {
+            // calculating average
             float capsum = 0;
-
             for (Float floatCapValue : floatCapValues) {
                 capsum += floatCapValue;
             }
-
             float avgCap = capsum / samples;
 
+            // calculating standard deviation
+            float sdsum = 0;
+            for (Float floatCapValue : floatCapValues) {
+                sdsum += Math.pow(Math.abs(floatCapValue - avgCap), 2);
+            }
+            float sd = (float)Math.sqrt(sdsum/(samples - 1));
+
+            // calculating uncertainty
+            float unc = sd/(float)Math.sqrt(samples);
+
             runOnUiThread(new Runnable() {
-                String text = new DecimalFormat("#.####")
+                String capText = new DecimalFormat("#.####")
                         .format((avgCap*1000000)) + " uF";
+                String sdText = new DecimalFormat("#.####")
+                        .format((sd*1000000)) + " uF";
+                String uncText = new DecimalFormat("#.####")
+                        .format((unc*1000000)) + " uF";
                 @Override
                 public void run() {
                     TextView tv = findViewById(R.id.tv_capacitance);
-                    tv.setText(text);
+                    tv.setText(capText);
+                    TextView sdTv = findViewById(R.id.tv_sd);
+                    sdTv.setText(sdText);
+                    TextView uncTv = findViewById(R.id.tv_uncertainty);
+                    uncTv.setText(uncText);
                 }
             });
         }
